@@ -1,0 +1,159 @@
+{
+  "bybit": {
+    "api_key": "gTIUG7Mwrec4WZVfOa",
+    "api_secret": "AmRy1QCTrZ3L5d20AYgwI5YralU2sIzoLjXE",
+    "sandbox": true,
+    "enable_rate_limit": true,
+    "rate_limit": 120
+  },
+  "trading": {
+    "default_type": "spot",
+    "order_timeout": 30,
+    "max_slippage": 0.001,
+    "min_order_amount": 0.001,
+    "order_retry_attempts": 3
+  },
+  "data": {
+    "update_interval": 5,
+    "price_precision": 2,
+    "amount_precision": 4,
+    "cache_ttl": 3
+  },
+  "strategy": {
+    "name": "XAUUSD_PAXGUSDT_MT5_Arbitrage",
+    "version": "1.0.0",
+    "description": "基于布林带指标的跨平台黄金套利策略"
+  },
+  "bollinger_bands": {
+    "period": 20,
+    "std_dev": 2.0,
+    "price_type": "close",
+    "signals": {
+      "upper_touch": "potential_reversal_sell",
+      "lower_touch": "potential_reversal_buy",
+      "squeeze": "prepare_for_breakout"
+    }
+  },
+  "z_score_bollinger": {
+    "enabled": true,
+    "period": 20,
+    "std_dev": 2.0,
+    "entry_threshold": 2.0,
+    "exit_threshold": 0.5,
+    "price_type": "spread",
+    "signals": {
+      "upper_touch": "short_spread",
+      "lower_touch": "long_spread",
+      "middle_touch": "close_positions"
+    }
+  },
+  "arbitrage": {
+    "spread_calculation": {
+      "method": "ratio",
+      "lookback_period": 50,
+      "min_data_points": 30
+    },
+    "z_score_bollinger": {
+      "enabled": true,
+      "period": 20,
+      "std_dev": 2.0,
+      "entry_threshold": 2.0,
+      "exit_threshold": 0.5
+    },
+    "thresholds": {
+      "z_score_entry": 2.0,
+      "z_score_exit": 0.5,
+      "max_z_score": 4.0,
+      "correlation_min": 0.7,
+      "volatility_filter": true
+    },
+    "position_sizing": {
+      "base_size": 0.1,
+      "risk_percent": 2.0,
+      "max_size": 1.0,
+      "volatility_adjustment": true
+    }
+  },
+  "risk_management": {
+    "stop_loss_percent": 1.0,
+    "take_profit_percent": 2.0,
+    "max_hold_time_minutes": 1440,
+    "max_daily_trades": 10,
+    "max_drawdown_percent": 5.0,
+    "position_timeout": 3600,
+    "emergency_close_conditions": {
+      "max_correlation_drop": 0.5,
+      "spread_extreme": 5.0,
+      "volatility_spike": 0.1
+    }
+  },
+  "mt5_settings": {
+    "symbol": "XAUUSD+",
+    "paxg_symbol": "PAXGUSD",
+    "bybit_symbol": "PAXGUSDT",
+    "timeframe": "M5",
+    "magic_number": 12345,
+    "slippage": 10,
+    "deviation": 10,
+    "login": "4199379",
+    "password": "Sj225023?",
+    "server": "Bybit-Live-2",
+    "terminal_path": ""
+  },
+  "performance": {
+    "logging": {
+      "level": "INFO",
+      "file": "mt5_arbitrage.log",
+      "max_file_size": "10MB",
+      "backup_count": 5
+    },
+    "metrics": {
+      "update_interval": 60,
+      "report_interval": 3600,
+      "save_trades": true,
+      "performance_tracking": true
+    }
+  },
+  "alerts": {
+    "enabled": true,
+    "channels": ["log", "email"],
+    "thresholds": {
+      "profit_target": 1.0,
+      "loss_limit": -2.0,
+      "drawdown_alert": 3.0,
+      "correlation_alert": 0.6
+    }
+  },
+  "multi_timeframe": {
+    "enabled": true,
+    "timeframes": ["M5", "M15", "H1"],
+    "confirmation_required": true,
+    "min_agreement": 0.7
+  },
+  "market_conditions": {
+    "session_filter": {
+      "enabled": true,
+      "avoid_news_times": true,
+      "preferred_sessions": ["london", "new_york"],
+      "avoid_asian_low_vol": true
+    },
+    "volatility_filter": {
+      "enabled": true,
+      "max_atr_percentile": 80,
+      "min_volume_percentile": 20
+    }
+  },
+  "optimization": {
+    "backtest_period": "2023-01-01_to_2024-12-31",
+    "initial_balance": 10000,
+    "commission": 0.001,
+    "slippage": 0.0005,
+    "optimize_parameters": [
+      "bollinger_period",
+      "bollinger_deviation",
+      "z_score_entry",
+      "z_score_exit",
+      "correlation_min"
+    ]
+  }
+}
